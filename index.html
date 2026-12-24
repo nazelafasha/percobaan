@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semangat Hari Ini ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #21152f, #673c72, #d17b9c);
+  color: white;
+  overflow: hidden;
+}
+
+.card {
+  width: 90%;
+  max-width: 390px;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 40px #0004;
+  z-index: 2;
+  animation: muncul 1s ease;
+}
+
+@keyframes muncul {
+  from {opacity: 0; transform: translateY(40px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+  font-size: 55px;
+  animation: detak 1s infinite;
+}
+
+@keyframes detak {
+  50% {transform: scale(1.2);}
+}
+
+h1 {
+  font-size: 27px;
+  margin: 15px 0;
+}
+
+p {
+  line-height: 1.7;
+  font-size: 15px;
+  min-height: 75px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  padding: 13px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #fff;
+  color: #793d73;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ffd5e8;
+}
+
+#hasil {
+  margin-top: 20px;
+  font-weight: 500;
+  color: #ffe0f0;
+}
+
+.bintang {
+  position: absolute;
+  font-size: 20px;
+  animation: jatuh 6s linear infinite;
+  opacity: .7;
+}
+
+@keyframes jatuh {
+  from {transform: translateY(-100px) rotate(0deg);}
+  to {transform: translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="heart">❤️</div>
+
+  <h1>Hai, Kamu! ✨</h1>
+
+  <p>
+    Selamat pagi, semangat untuk hari ini ya!
+    Jangan lupa tersenyum, karena kamu jauh
+    lebih kuat daripada yang kamu pikirkan.
+  </p>
+
+  <div class="buttons">
+    <button onclick="pesan(1)">💌 Buka Pesan Rahasia</button>
+    <button onclick="pesan(2)">🌻 Saat Aku Lelah</button>
+    <button onclick="pesan(3)">✨ Motivasi Hari Ini</button>
+    <button onclick="pesan(4)">💖 Hadiah Spesial</button>
+  </div>
+
+  <p id="hasil"></p>
+</div>
+
+<script>
+function pesan(n) {
+  const hasil = document.getElementById("hasil");
+
+  const pesan = {
+    1: "Kamu itu berharga. Jangan pernah merasa dirimu tidak cukup baik. ❤️",
+    2: "Kalau hari ini terasa berat, istirahatlah sebentar. Tidak apa-apa, kamu tidak harus selalu kuat. 🥺",
+    3: "Jangan takut gagal. Setiap langkah kecil tetap membawamu lebih dekat pada impianmu. 🌻",
+    4: "Kejutan! 🎉 Aku harap hari ini membawa banyak kebahagiaan untukmu. Jangan lupa bahagia, ya! ❤️"
+  };
+
+  hasil.style.opacity = 0;
+
+  setTimeout(() => {
+    hasil.innerHTML = pesan[n];
+    hasil.style.opacity = 1;
+  }, 200);
+}
+
+// Animasi bintang jatuh
+for (let i = 0; i < 20; i++) {
+  let bintang = document.createElement("div");
+  bintang.className = "bintang";
+  bintang.innerHTML = "✨";
+  bintang.style.left = Math.random() * 100 + "vw";
+  bintang.style.animationDuration = (3 + Math.random() * 5) + "s";
+  bintang.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(bintang);
+}
+
+const semuaPesan = {
+  1: [
+    "Hai kamu! ❤️ Jangan lupa tersenyum hari ini. Mungkin harimu tidak selalu sempurna, tapi selalu ada alasan kecil untuk tetap bahagia.",
+    "Aku cuma mau bilang, kamu hebat sudah bertahan sampai hari ini. Jangan terlalu keras sama diri sendiri, ya.",
+    "Semoga hari ini membawa banyak hal baik untukmu. Semoga semua yang kamu usahakan perlahan menemukan jalannya.",
+    "Kamu tidak harus menjadi sempurna untuk menjadi seseorang yang luar biasa. Cukup jadi dirimu sendiri. 🌷",
+    "Jangan pernah meragukan kemampuanmu. Kamu punya kekuatan yang mungkin belum kamu sadari."
+  ],
+
+  2: [
+    "Kalau hari ini kamu merasa lelah, istirahatlah. Tidak semua hal harus diselesaikan hari ini. 🥺",
+    "Tidak apa-apa kalau sesekali kamu ingin menangis. Tidak apa-apa kalau kamu merasa tidak baik-baik saja.",
+    "Ingat, kamu juga manusia. Kamu boleh lelah, boleh istirahat, tetapi jangan pernah merasa bahwa dirimu tidak berharga.",
+    "Jangan memaksakan senyum ketika hatimu sedang tidak baik-baik saja. Berikan waktu untuk dirimu sendiri.",
+    "Semua orang punya perjuangannya masing-masing. Jadi, jangan bandingkan perjalananmu dengan perjalanan orang lain."
+  ],
+
+  3: [
+    "Satu langkah kecil hari ini lebih baik daripada tidak melangkah sama sekali. Terus berusaha, ya! ✨",
+    "Masa depan yang indah sedang menunggu seseorang yang tidak mudah menyerah sepertimu.",
+    "Jangan takut memulai lagi. Tidak ada kata terlambat untuk memperbaiki sesuatu.",
+    "Mungkin sekarang hasilnya belum terlihat, tetapi percayalah bahwa usaha yang tulus tidak pernah sia-sia.",
+    "Suatu hari nanti kamu akan melihat ke belakang dan bangga karena ternyata kamu mampu melewati semuanya."
+  ],
+
+  4: [
+    "SURPRISE! 🎉 Kalau kamu membaca ini, berarti ada seseorang yang berharap kamu selalu bahagia.",
+    "Terima kasih sudah menjadi dirimu sendiri. Jangan berubah hanya demi membuat semua orang menyukaimu.",
+    "Semoga setiap langkahmu dipertemukan dengan hal-hal baik, orang-orang tulus, dan kebahagiaan yang tidak terduga.",
+    "Kalau dunia sedang terasa berat, ingatlah bahwa kamu tidak harus menghadapi semuanya sekaligus.",
+    "Satu pesan terakhir: JANGAN LUPA BAHAGIA! Karena kamu juga pantas mendapatkan kebahagiaan. 💗"
+  ]
+};
+
+const hasil = document.getElementById("hasil");
+
+function pesan(n) {
+  const daftar = semuaPesan[n];
+  const acak = daftar[Math.floor(Math.random() * daftar.length)];
+
+  hasil.style.opacity = 0;
+
+  setTimeout(() => {
+    hasil.innerHTML = acak;
+    hasil.style.opacity = 1;
+  }, 250);
+}
+
+
+
+
+  
+</script>
+
+</body>
+</html>
